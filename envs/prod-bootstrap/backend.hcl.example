@@ -1,0 +1,9 @@
+# terraform init -backend-config=backend.hcl で使う値の雛形。
+# backend.hcl は .gitignore 済みのため、このファイルをコピーして使う。
+#
+#   cp backend.hcl.example backend.hcl
+#
+# bucket はこの構成自身が tfstate_bucket.tf で作っている。
+
+bucket = "ec-site-handson-tfstate"
+prefix = "ec-site/prod-bootstrap"

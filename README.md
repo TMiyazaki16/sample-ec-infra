@@ -67,16 +67,21 @@ modules/
 
 ```sh
 cd envs/prod-bootstrap
-terraform init
+cp backend.hcl.example backend.hcl
+terraform init -backend-config=backend.hcl
 terraform apply
 ```
 
-ここに置いているのは次の 2 つ。どちらも作り直すと外部（GitHub / レジストラ）の設定を
-やり直す羽目になるため、destroy / apply サイクルから分離している。
+ここに置いているのは次の 3 つ。いずれも作り直すと外部（GitHub / レジストラ）の設定を
+やり直す羽目になるか、他の state の置き場所そのものを失うため、destroy / apply サイクルから
+分離している。
 
 - **Workload Identity 連携**: Pool は削除後 30 日間ソフトデリート状態になり、同じ ID で再作成できない
 - **Cloud DNS ゾーンと CAA レコード**: ゾーンを作り直すと割り当てられるネームサーバーが変わり、
   レジストラ側の NS 設定をやり直す必要が生じる
+- **state バケット (`ec-site-handson-tfstate`)**: 両 state の置き場所そのもの。`envs/prod` を
+  destroy しても消えないよう、ここで持つ。バージョニングを有効にしてあり、誤って上書きした
+  state は過去 10 世代まで戻せる
 
 ### 通常の構築
 
@@ -86,7 +91,8 @@ DB のパスワードは state に残さないため、環境変数で渡す（�
 ```sh
 cd envs/prod
 export TF_VAR_db_password="$(gcloud secrets versions access latest --secret=sample-ec-db-password)"
-terraform init
+cp backend.hcl.example backend.hcl   # 初回のみ。backend.hcl は commit しない
+terraform init -backend-config=backend.hcl
 terraform plan
 terraform apply
 ```
@@ -125,3 +131,5 @@ Pool は destroy しないため、`envs/prod` を作り直しても値は変わ
   管理対象が重複しないよう分けている（Cloud DNS API はゾーンを持つ bootstrap 側）。
 - Secret Manager のシークレットは手動作成済み（JWT 署名鍵と DB パスワードの 2 つ）。
 - 認証は `gcloud auth application-default login` で設定したアプリケーションデフォルト認証情報を使う。
+- state は GCS バックエンドに置いている。`backend.hcl` は `.gitignore` 済みのため、クローン直後は
+  各 env で `backend.hcl.example` をコピーしてから `terraform init -backend-config=backend.hcl` する。

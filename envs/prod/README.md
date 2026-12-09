@@ -6,7 +6,7 @@
 
 ```sh
 export TF_VAR_db_password="$(gcloud secrets versions access latest --secret=sample-ec-db-password)"
-terraform init
+terraform init -backend-config=backend.hcl
 terraform plan
 terraform apply
 ```
@@ -29,8 +29,15 @@ openssl rand -base64 24 | tr -d '\n' | gcloud secrets versions add sample-ec-db-
 変数の既定値は `variables.tf` に入っているため、通常 `terraform.tfvars` は不要。上書きする場合は
 `terraform.tfvars.example` をコピーして使う（`*.tfvars` は commit しない）。
 
-state はローカルに置いている。リモート state へ移す場合は `versions.tf` の `backend "gcs"` を有効にし、
-値は `backend.hcl`（`backend.hcl.example` 参照）から渡す。
+state は GCS バケット `ec-site-handson-tfstate` の `ec-site/prod` prefix に置いている。バケットは
+`envs/prod-bootstrap` が作っているため、この構成を destroy しても state は消えない。接続情報は
+`versions.tf` の `backend "gcs"` と `backend.hcl` で与える。`backend.hcl` は commit しないので、
+クローン直後は `backend.hcl.example` をコピーして作る。
+
+```sh
+cp backend.hcl.example backend.hcl
+terraform init -backend-config=backend.hcl
+```
 
 ## outputs
 

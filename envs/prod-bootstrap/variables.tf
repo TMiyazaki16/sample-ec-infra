@@ -36,3 +36,15 @@ variable "dns_zone_name" {
   type        = string
   default     = "tmiyazaki-works-zone"
 }
+
+variable "tfstate_bucket_name" {
+  description = "Terraform の state を置くバケットの名前（backend.hcl の bucket と一致させる）"
+  type        = string
+  default     = "ec-site-handson-tfstate"
+}
+
+variable "tfstate_bucket_location" {
+  description = "state バケットのロケーション"
+  type        = string
+  default     = "ASIA-NORTHEAST1"
+}

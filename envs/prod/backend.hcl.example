@@ -1,4 +1,11 @@
 # terraform init -backend-config=backend.hcl で使う値の雛形。
-# 利用する場合は versions.tf の backend "gcs" を有効にしてからコピーする。
-# bucket = "example-terraform-state"
-# prefix = "ec-site/prod"
+# backend.hcl は .gitignore 済みのため、このファイルをコピーして使う。
+#
+#   cp backend.hcl.example backend.hcl
+#
+# bucket は envs/prod-bootstrap が作っており、値は次で確認できる。
+#
+#   cd ../prod-bootstrap && terraform output tfstate_bucket_name
+
+bucket = "ec-site-handson-tfstate"
+prefix = "ec-site/prod"

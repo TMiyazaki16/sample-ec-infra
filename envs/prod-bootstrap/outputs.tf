@@ -22,3 +22,8 @@ output "dns_name_servers" {
   description = "レジストラ（GoDaddy）のネームサーバーに設定する 4 本。この state を destroy しない限り変わらない"
   value       = module.dns_zone.name_servers
 }
+
+output "tfstate_bucket_name" {
+  description = "state バケットの名前。各 env の backend.hcl に bucket として設定する"
+  value       = google_storage_bucket.tfstate.name
+}
