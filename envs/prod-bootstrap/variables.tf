@@ -20,8 +20,8 @@ variable "github_repositories" {
   description = "デプロイ用サービスアカウントを作るリポジトリ（キーはサービスアカウント ID の一部になる）"
   type        = map(string)
   default = {
-    front = "SampleECSite"
-    back  = "SampleECSiteBackend"
+    front = "sample-ec-frontend"
+    back  = "sample-ec-backend"
   }
 }
 

@@ -119,8 +119,8 @@ Pool は destroy しないため、`envs/prod` を作り直しても値は変わ
 | 値 | 設定先 |
 | --- | --- |
 | `wif_provider_name` | 両リポジトリ |
-| `front_deploy_sa_email` | `SampleECSite` |
-| `back_deploy_sa_email` | `SampleECSiteBackend` |
+| `front_deploy_sa_email` | `sample-ec-frontend` |
+| `back_deploy_sa_email` | `sample-ec-backend` |
 
 各サービスアカウントへの権限付与は `envs/prod/ci_iam.tf` が行う。対象リソースが destroy で
 消えるため、権限もそちらの state 側で作り直す構成にしている。
